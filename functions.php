@@ -18,6 +18,7 @@ define('OLIVAS_THEME_URI', get_template_directory_uri());
 require_once OLIVAS_THEME_DIR . '/inc/enqueue.php';
 require_once OLIVAS_THEME_DIR . '/inc/enqueue.php';
 require_once OLIVAS_THEME_DIR . '/inc/cpt/saas-product.php';
+require_once OLIVAS_THEME_DIR . '/inc/acf/fields-saas-product.php';
 
 // Inicialização do tema
 function olivas_saas_hub_setup() {
