@@ -1,0 +1,26 @@
+# Node.js / Vite
+node_modules/
+dist/
+*.log
+.env
+
+# WordPress / Tema
+*.DS_Store
+Thumbs.db
+wp-content/upgrade/
+wp-content/uploads/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.sublime-*
+*.swp
+*.swo
+
+# Sistema operacional
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
