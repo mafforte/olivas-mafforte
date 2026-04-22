@@ -1,0 +1,367 @@
+
+/* ====================== DARK MODE ====================== */
+
+body.dark-mode {
+  --text: #f1f5f9;
+  --text-light: #cbd5e1;
+  --bg: #0f172a;
+  --bg-secondary: #020617;
+  --card-bg: #1e2937;
+  --border: #475569;
+
+  background: var(--bg);
+  color: var(--text);
+
+  .saas-card {
+    background: var(--card-bg) !important;
+    border-color: var(--border);
+    color: #000;
+  }
+
+  .btn {
+    color: #020617;
+
+    &--secondary {
+      color: var(--white);
+    }
+  }
+}
+
+/* ====================== GLOBAL ====================== */
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background .3s, color .3s;
+}
+
+h1,h2,h3,h4,h5 {
+  color: var(--text);
+}
+
+/* ====================== HEADER ====================== */
+
+.site-header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 0;
+}
+
+.logo {
+  font-size: 1.9rem;
+  font-weight: 700;
+
+  .highlight {
+    color: var(--primary);
+  }
+}
+
+.main-nav a {
+  margin-left: 2.2rem;
+  color: var(--text-light);
+
+  &:hover {
+    color: var(--primary);
+  }
+}
+
+/* ====================== TOGGLE ====================== */
+
+.theme-toggle {
+  width: 56px;
+  height: 30px;
+  border-radius: 50px;
+  background: #e2e8f0;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+
+  .theme-icon {
+    font-size: 14px;
+    z-index: 2;
+  }
+
+  &::before {
+    content: "";
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--white);
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: .3s;
+  }
+}
+
+body.dark-mode .theme-toggle {
+  background: #334155;
+
+  &::before {
+    transform: translate(26px, -50%);
+  }
+}
+
+/* ====================== HERO ====================== */
+
+.hero {
+  position: relative;
+  background: url('http://localhost:8000/wp-content/uploads/2026/04/imagem_2026-04-22_130338958.png');
+  background-size: cover;
+  color: white;
+  padding: 7rem 0 5.5rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+  }
+
+  &-subtitle {
+    font-size: 1.3rem;
+    margin-bottom: 2.5rem;
+  }
+
+  &-ctas {
+    display: flex;
+    gap: 1rem;
+
+    .btn {
+      padding: .8rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+
+      &--primary {
+        background: white;
+        color: var(--text);
+      }
+
+      &--secondary {
+        border: 1px solid white;
+        color: white;
+      }
+    }
+  }
+}
+
+/* ====================== SAAS CARDS ====================== */
+
+.saas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  gap: 2rem;
+}
+
+.saas-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.8rem;
+  transition: .25s;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,.08);
+  }
+
+  p {
+    color: var(--text-light);
+  }
+}
+
+/* ====================== SINGLE ====================== */
+
+.single-hero {
+  background: linear-gradient(135deg, var(--bg), var(--bg-secondary));
+  padding: 5rem 0;
+}
+
+.single-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+.single-price {
+  color: var(--primary);
+  font-size: 1.8rem;
+}
+
+.single-content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+}
+
+.features-section {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 2rem;
+  border-radius: 20px;
+}
+
+.feature-item {
+  padding-left: 1.5rem;
+  position: relative;
+
+  &:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+  }
+}
+
+/* ====================== FORM ====================== */
+
+.wpcf7-form {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  label {
+    font-weight: 600;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .wpcf7-submit {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 12px;
+    margin-top: 1rem;
+  }
+}
+
+/* ====================== ARCHIVE AND FILTER ====================== */
+
+.archive-header {
+  text-align: center;
+  margin-bottom: 3rem;
+
+  h1 {
+    font-size: 2.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  p {
+    font-size: 1.25rem;
+    color: var(--white);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+}
+
+.filter-container {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem 2.5rem;
+  margin-bottom: 4rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: end;
+}
+
+.filter-group {
+  flex: 1;
+  min-width: 240px;
+
+  label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    color: var(--white);
+    font-size: 0.95rem;
+  }
+}
+
+.filter-select {
+  width: 100%;
+  padding: 0.95rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 1rem;
+  background: white;
+  transition: all 0.3s;
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 209, 255, 0.15);
+  }
+}
+
+.filter-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.8rem;
+}
+
+/* ====================== SECTIONS ====================== */
+
+.suggest-section {
+  background: var(--bg-secondary);
+  padding: 5rem 0;
+
+  h2,
+  .section-desc {
+    text-align: center;
+    color: var(--white);
+  }
+}
+
+/* ====================== RESPONSIVO ====================== */
+
+@media (max-width: 992px) {
+  .single-content-grid,
+  .single-hero-grid,
+  .saas-grid,
+  .hero .container {
+    grid-template-columns: 1fr !important;
+  }
+}

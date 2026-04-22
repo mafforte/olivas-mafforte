@@ -6,8 +6,28 @@
     <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
-    <header class="site-header">
-        <div class="container">
-            <h1><a href="<?php echo home_url(); ?>">Olivas SaaS Hub</a></h1>
+
+<header class="site-header">
+    <div class="container">
+        <div class="header-inner">
+            <div class="logo">
+                <a href="<?php echo home_url(); ?>">
+                    Olivas <span class="highlight">SaaS Hub</span>
+                </a>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="<?php echo home_url('/?page_id=62/'); ?>" class="active">Marketplace</a>
+                <a href="#">Quem Somos</a>
+                <a href="#contato">Soluções</a>
+            </nav>
+
+            <div class="header-actions">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema claro/escuro">
+                    <span class="theme-icon sun">☀️</span>
+                    <span class="theme-icon moon">🌙</span>
+                </button>
+            </div>
         </div>
-    </header>
+    </div>
+</header>

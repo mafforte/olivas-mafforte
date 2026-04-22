@@ -1,6 +1,15 @@
-// Olivas SaaS Hub - Main Styles
-// Desenvolvido com SASS + Vite.js
+// =============================================
+// Olivas SaaS Hub - Main SCSS
+// Ordem correta com @use + mixins primeiro
+// =============================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'base';
+@use 'layout';
+@use 'components';
 
 body {
     font-family: system-ui, -apple-system, sans-serif;
-}
+}// Main Styles - Olivas SaaS Hub
+

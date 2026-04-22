@@ -16,7 +16,6 @@ define('OLIVAS_THEME_URI', get_template_directory_uri());
 
 // Carregar arquivos auxiliares
 require_once OLIVAS_THEME_DIR . '/inc/enqueue.php';
-require_once OLIVAS_THEME_DIR . '/inc/enqueue.php';
 require_once OLIVAS_THEME_DIR . '/inc/cpt/saas-product.php';
 require_once OLIVAS_THEME_DIR . '/inc/acf/fields-saas-product.php';
 
@@ -42,3 +41,7 @@ function olivas_saas_hub_setup() {
     ));
 }
 add_action('after_setup_theme', 'olivas_saas_hub_setup');
+
+add_action('init', function() {
+    flush_rewrite_rules(true); // true = força rewrite rules
+}, 9999);

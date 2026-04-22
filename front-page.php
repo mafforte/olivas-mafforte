@@ -1,55 +1,60 @@
-<?php
-/**
- * Template: Front Page - Olivas SaaS Hub
- */
-get_header(); ?>
+<?php get_header(); ?>
 
 <main class="site-main">
+
+    <!-- Hero Section -->
     <section class="hero">
         <div class="container">
-            <h1>Encontre o SaaS ideal para o seu negócio</h1>
-            <p class="hero__subtitle">Marketplace curado de ferramentas SaaS de alta qualidade</p>
+            <div class="hero-content">
+                <h1>Encontre o SaaS ideal<br>para o seu negócio</h1>
+                <p class="hero-subtitle">Marketplace curado de ferramentas SaaS de alta qualidade, selecionadas por especialistas para acelerar sua produtividade.</p>
+                
+                <div class="hero-ctas">
+                    <a href="<?php echo home_url('/?page_id=62/'); ?>" class="btn btn--primary">Explorar Todos os SaaS</a>
+                    <a href="#contato" class="btn btn--secondary">Soluções Personalizadas</a>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Produtos em Destaque -->
-    <section class="featured-saas">
+    <!-- Em Destaque -->
+    <section class="featured-section">
         <div class="container">
-            <h2>Em Destaque</h2>
+            <div class="section-header">
+                <h2>Em Destaque</h2>
+                <a href="<?php echo home_url('/?page_id=62/'); ?>" class="see-all">Ver Mais Ferramentas →</a>
+            </div>
+
             <div class="saas-grid">
                 <?php
-                $featured = new WP_Query(array(
+                $featured = new WP_Query([
                     'post_type'      => 'saas_product',
-                    'posts_per_page' => 6,
-                    'meta_query'     => array(
-                        array(
-                            'key'     => 'saas_is_featured',
-                            'value'   => '1',
-                            'compare' => '='
-                        )
-                    )
-                ));
+                    'posts_per_page' => 4,
+                    'meta_query'     => [
+                        ['key' => 'saas_is_featured', 'value' => '1']
+                    ]
+                ]);
 
                 if ($featured->have_posts()) :
                     while ($featured->have_posts()) : $featured->the_post();
                         get_template_part('template-parts/components/saas-card');
                     endwhile;
                     wp_reset_postdata();
-                else :
-                    echo '<p>Nenhum produto em destaque no momento.</p>';
                 endif;
                 ?>
             </div>
         </div>
     </section>
 
-    <!-- Formulário de Contato simples -->
-    <section class="contact-form">
+    <!-- Contato -->
+    <section class="suggest-section" id="contato">
         <div class="container">
-            <h2>Quer sugerir um SaaS?</h2>
-            <?php echo do_shortcode('[contact-form-7 id="SEU_ID_AQUI" title="Formulário de Contato"]'); ?>
+            <h2>Entre em contato conosco para soluções personalizadas para o seu negócio</h2>
+            <p class="section-desc">Contamos com uma equipe 100% dedicada a resolver o seu problema</p>
+            <?php echo do_shortcode('[contact-form-7 id="f34b866" title="Formulário de contato 1"]'); ?>
         </div>
     </section>
+
 </main>
 
 <?php get_footer(); ?>

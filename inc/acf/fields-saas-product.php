@@ -1,127 +1,135 @@
 <?php
 /**
- * ACF Fields - SaaS Product
- * Olivas SaaS Hub - Campos personalizados para o marketplace
- * Desenvolvido do zero com nomenclatura clara e componentização
+ * ACF Fields - SaaS Product (Versão com Campo de Categoria)
+ * Preparado para filtro no Archive
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-/**
- * Registra os campos ACF para o CPT saas_product
- */
-function olivas_register_acf_fields_saas_product() {
-
-    if (!function_exists('acf_add_local_field_group')) {
-        return;
-    }
-
-    acf_add_local_field_group(array(
-        'key' => 'group_saas_product_fields',
-        'title' => 'Informações do SaaS Product',
-        'fields' => array(
-            
-            // Seção Principal
-            array(
-                'key' => 'field_saas_logo',
-                'label' => 'Logo do SaaS',
-                'name' => 'saas_logo',
-                'type' => 'image',
-                'return_format' => 'array',
-                'preview_size' => 'medium',
-                'library' => 'all',
-            ),
-            
-            array(
-                'key' => 'field_saas_screenshots',
-                'label' => 'Screenshots (Galeria)',
-                'name' => 'saas_screenshots',
-                'type' => 'gallery',
-                'return_format' => 'array',
-                'preview_size' => 'medium',
-                'library' => 'all',
-            ),
-            
-            // Informações Comerciais
-            array(
-                'key' => 'field_saas_price',
-                'label' => 'Preço (ex: R$ 49/mês)',
-                'name' => 'saas_price',
-                'type' => 'text',
-                'placeholder' => 'R$ 49/mês ou Freemium',
-            ),
-            
-            array(
-                'key' => 'field_saas_purchase_url',
-                'label' => 'Link para Compra / Site',
-                'name' => 'saas_purchase_url',
-                'type' => 'url',
-                'placeholder' => 'https://exemplo.com/signup',
-            ),
-            
-            array(
-                'key' => 'field_saas_is_featured',
-                'label' => 'Produto em Destaque?',
-                'name' => 'saas_is_featured',
-                'type' => 'true_false',
-                'default_value' => 0,
-                'ui' => 1,
-            ),
-            
-            // Informações Técnicas / Marketing
-            array(
-                'key' => 'field_saas_short_description',
-                'label' => 'Descrição Curta (para cards)',
-                'name' => 'saas_short_description',
-                'type' => 'textarea',
-                'rows' => 3,
-                'new_lines' => 'wpautop',
-            ),
-            
-            array(
-                'key' => 'field_saas_key_features',
-                'label' => 'Principais Funcionalidades',
-                'name' => 'saas_key_features',
-                'type' => 'repeater',
-                'layout' => 'table',
-                'button_label' => 'Adicionar Funcionalidade',
-                'sub_fields' => array(
-                    array(
-                        'key' => 'field_saas_feature_text',
-                        'label' => 'Funcionalidade',
-                        'name' => 'feature',
-                        'type' => 'text',
-                    ),
-                ),
-            ),
-            
-            array(
-                'key' => 'field_saas_website_url',
-                'label' => 'Website Oficial',
-                'name' => 'saas_website_url',
-                'type' => 'url',
-            ),
-        ),
-        'location' => array(
-            array(
-                array(
-                    'param' => 'post_type',
-                    'operator' => '==',
-                    'value' => 'saas_product',
-                ),
-            ),
-        ),
-        'menu_order' => 0,
-        'position' => 'normal',
-        'style' => 'default',
-        'label_placement' => 'top',
-        'instruction_placement' => 'label',
-        'hide_on_screen' => array(),
-        'active' => true,
-        'description' => 'Campos personalizados para produtos SaaS no Olivas SaaS Hub',
-        'show_in_rest' => true,
-    ));
+if (!function_exists('acf_add_local_field_group')) {
+    return;
 }
-add_action('acf/init', 'olivas_register_acf_fields_saas_product');
+
+acf_add_local_field_group([
+    'key' => 'group_saas_product_with_category',
+    'title' => '📋 Informações do SaaS Product',
+    'fields' => [
+
+        // VISUAIS
+        [
+            'key' => 'field_saas_logo',
+            'label' => 'Logo do SaaS',
+            'name' => 'saas_logo',
+            'type' => 'image',
+            'instructions' => 'Logo principal (recomendado 512x512)',
+            'return_format' => 'array',
+        ],
+
+        [
+            'key' => 'field_screenshot_1',
+            'label' => 'Screenshot 1',
+            'name' => 'screenshot_1',
+            'type' => 'image',
+            'return_format' => 'array',
+        ],
+        [
+            'key' => 'field_screenshot_2',
+            'label' => 'Screenshot 2',
+            'name' => 'screenshot_2',
+            'type' => 'image',
+            'return_format' => 'array',
+        ],
+        [
+            'key' => 'field_screenshot_3',
+            'label' => 'Screenshot 3',
+            'name' => 'screenshot_3',
+            'type' => 'image',
+            'return_format' => 'array',
+        ],
+
+        // COMERCIAL
+        [
+            'key' => 'field_saas_price',
+            'label' => 'Preço',
+            'name' => 'saas_price',
+            'type' => 'text',
+            'instructions' => 'Ex: R$ 89/mês, Freemium, R$ 299/ano',
+        ],
+
+        [
+            'key' => 'field_saas_purchase_url',
+            'label' => 'Link para Compra ou Site',
+            'name' => 'saas_purchase_url',
+            'type' => 'url',
+        ],
+
+        [
+            'key' => 'field_saas_is_featured',
+            'label' => '⭐ Em Destaque?',
+            'name' => 'saas_is_featured',
+            'type' => 'true_false',
+            'ui' => 1,
+        ],
+
+        // CATEGORIA - Novo campo importante para o filtro
+        [
+            'key' => 'field_saas_category',
+            'label' => 'Categoria',
+            'name' => 'saas_category',
+            'type' => 'taxonomy',
+            'instructions' => 'Selecione a categoria principal do SaaS',
+            'taxonomy' => 'saas_category',
+            'field_type' => 'select',
+            'return_format' => 'id',
+            'add_term' => 0,           // Não permite criar novas categorias aqui
+            'save_terms' => 1,         // Salva na taxonomia real
+            'load_terms' => 1,
+        ],
+
+        // CONTEÚDO
+        [
+            'key' => 'field_saas_short_description',
+            'label' => 'Descrição Curta',
+            'name' => 'saas_short_description',
+            'type' => 'textarea',
+            'rows' => 3,
+            'instructions' => 'Texto que aparece nos cards',
+        ],
+
+        [
+            'key' => 'field_saas_features',
+            'label' => 'Principais Funcionalidades',
+            'name' => 'saas_key_features',
+            'type' => 'textarea',
+            'instructions' => 'Uma funcionalidade por linha',
+            'rows' => 8,
+            'new_lines' => 'wpautop',
+        ],
+
+    ],
+
+    'location' => [[[
+        'param' => 'post_type',
+        'operator' => '==',
+        'value' => 'saas_product',
+    ]]],
+
+    'menu_order' => 0,
+    'position' => 'normal',
+    'style' => 'default',
+    'label_placement' => 'top',
+    'instruction_placement' => 'label',
+
+    'hide_on_screen' => [
+        'the_content', 
+        'excerpt', 
+        'discussion', 
+        'comments', 
+        'slug', 
+        'author'
+    ],
+
+    'active' => true,
+]);
